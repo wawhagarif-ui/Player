@@ -11,12 +11,13 @@ body{margin:0;min-height:100vh;background:#14202b;color:#f4f1ea;font:17px/1.6 "N
 main{max-width:960px;margin:0 auto;padding:32px 16px}
 h1{font-size:32px;line-height:1.2;margin:0 0 20px}
 form{display:flex;flex-wrap:wrap;gap:10px}
-input{flex:1 1 240px;min-width:0;height:50px;padding:0 14px;font:inherit;border:2px solid #4b6276;border-radius:10px;background:#0c151d;color:inherit}
-button{height:50px;padding:0 26px;font:inherit;font-weight:700;border:0;border-radius:10px;background:#7fe3c4;color:#0c151d;cursor:pointer}
+input{flex:1 1 100%;min-width:0;height:50px;padding:0 14px;font:inherit;border:2px solid #4b6276;border-radius:10px;background:#0c151d;color:inherit}
+button{flex:1;height:50px;padding:0 26px;font:inherit;font-weight:700;border:0;border-radius:10px;background:#7fe3c4;color:#0c151d;cursor:pointer}
 input:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #paste{background:#31475a;color:#f4f1ea}
 #msg{min-height:28px;margin:10px 0;color:#ffd28a}
 #player{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;display:grid;place-items:center;color:#a9b6c1}
+#player iframe{background:#fff}
 iframe{width:100%;height:100%;border:0}
 </style>
 </head>
@@ -32,6 +33,8 @@ iframe{width:100%;height:100%;border:0}
 <div id="player">วิดีโอจะขึ้นตรงนี้</div>
 </main>
 <script>
+// Player ID ตัวอย่างจากเอกสารของ Dailymotion เปลี่ยนเป็นของตัวเองได้ที่ Dailymotion Studio
+const PLAYER_ID = 'x8lr5';
 // รับลิงก์ dailymotion.com, dai.ly หรือโค้ด Embed แล้วคืนรหัสวิดีโอ
 function getId(text) {
   const m = text.match(/dai\.ly\/([a-z0-9]+)/i)
@@ -45,6 +48,10 @@ const msg = document.getElementById('msg');
 if (location.protocol === 'file:') {
   msg.textContent = 'เปิดจากไฟล์ในเครื่อง วิดีโออาจไม่เล่น ต้องอัปขึ้นโฮสต์ก่อน';
 }
+// วางลิงก์ในช่องแล้วเล่นทันที
+document.getElementById('url').addEventListener('paste', () => {
+  setTimeout(() => document.getElementById('f').requestSubmit(), 0);
+});
 document.getElementById('paste').addEventListener('click', async () => {
   const box = document.getElementById('url');
   try {
@@ -65,7 +72,7 @@ document.getElementById('f').addEventListener('submit', e => {
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
   frame.allow = 'autoplay; fullscreen; picture-in-picture; web-share';
   frame.allowFullscreen = true;
-  frame.src = 'https://geo.dailymotion.com/player.html?video=' + id;
+  frame.src = 'https://geo.dailymotion.com/player/' + PLAYER_ID + '.html?video=' + id + '&autoplay=1&mute=1';
   document.getElementById('player').replaceChildren(frame);
 });
 </script>
